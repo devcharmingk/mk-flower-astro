@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+
+    --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+    --color-mist: #f1f3f0;
+    --color-mist-deep: #dfe5df;
+    --color-ink: #25302a;
+    --color-ink-soft: #56625b;
+    --color-leaf: #435a4d;
+    --color-leaf-dark: #2c3e34;
+    --color-rose-dry: #7d5563;
+}
