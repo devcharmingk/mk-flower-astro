@@ -1,0 +1,72 @@
+---
+const links = [
+    { href: '#about', label: '소개' },
+    { href: '#flowers', label: '꽃 보기' },
+    { href: '#order', label: '주문 방법' },
+    { href: '#visit', label: '오시는 길' },
+]
+---
+
+<header class="px-side sticky top-0 z-10 flex flex-wrap items-center justify-between bg-mist py-3">
+    <a href="#top" class="text-xl font-medium">
+        MK 꽃집
+    </a>
+
+    <button id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="siteNav"
+            class="cursor-pointer py-2 md:hidden"
+    >
+        메뉴
+    </button>
+
+    <nav id="siteNav" aria-label="주요 메뉴" class="hidden w-full md:block md:w-auto">
+        <ul class="md:flex md:gap-7">
+            {
+                links.map(link => (
+                    <li>
+                        <a href={link.href} class="block py-2 text-ink-soft hover:text-ink hover:underline">
+                            {link.label}
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+    </nav>
+</header>
+
+<script>
+    /* ---------- 모바일 메뉴 ---------- */
+    const menuToggle = document.querySelector<HTMLButtonElement>("#menuToggle")!;
+    const siteNav = document.querySelector<HTMLElement>("#siteNav")!;
+
+    function setMenu(isOpen: boolean) {
+
+        // 메뉴를 보이고 숨기는 일은 CSS가 aria-expanded 값을 보고 처리한다.
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "닫기" : "메뉴";
+        siteNav.classList.toggle('hidden', !isOpen)
+    }
+
+    function isMenuOpen() {
+        return menuToggle.getAttribute("aria-expanded") === "true";
+    }
+
+    menuToggle.addEventListener("click", () => {
+        setMenu(!isMenuOpen());
+    });
+
+    // 메뉴에서 링크를 누르면 닫는다.
+    siteNav.querySelectorAll('a').forEach(link =>
+        link.addEventListener('click', () => setMenu(false))
+    );
+
+    // Esc 키로도 닫을 수 있다.
+    document.addEventListener("keydown", (event) => {
+        if(event.key === "Escape" && isMenuOpen()) {
+            setMenu(false);
+            menuToggle.focus();
+        }
+    });
+</script>
