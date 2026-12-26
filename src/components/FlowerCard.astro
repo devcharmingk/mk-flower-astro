@@ -1,0 +1,20 @@
+---
+import type { Flower } from "../data/flowers.ts";
+
+interface Props {
+    flower: Flower;
+}
+
+const {flower} = Astro.props;
+---
+
+<li data-category={flower.category}>
+    <img src={flower.image}
+         alt={flower.alt}
+         loading="lazy"
+         class="aspect-3/4 w-full bg-photo object-cover"
+    />
+    <h3 class="mt-5 text-lg font-medium">{flower.name}</h3>
+    <p class="text-ink-soft">{flower.description}</p>
+    <p class="mt-2 text-rose-dry">{flower.price}원</p>
+</li>

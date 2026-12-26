@@ -1,0 +1,11 @@
+---
+import { flowers } from "../data/flowers.ts";
+import FlowerCard from "./FlowerCard.astro";
+---
+
+<section id="flowers" class="px-side py-24">
+    <h2 class="text-2xl font-medium md:text-3xl">꽃 보기</h2>
+    <ul class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {flowers.map(flower => <FlowerCard flower={flower} />)}
+    </ul>
+</section>
