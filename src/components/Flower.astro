@@ -1,11 +1,55 @@
 ---
-import { flowers } from "../data/flowers.ts";
+import {type Category, flowers} from "../data/flowers.ts";
 import FlowerCard from "./FlowerCard.astro";
+
+const filters: { value: Category | 'all'; label: string }[] = [
+    { value: 'all', label: '전체' },
+    { value: 'bouquet', label: '꽃다발' },
+    { value: 'basket', label: '꽃바구니' },
+    { value: 'plant', label: '화분' },
+];
 ---
 
 <section id="flowers" class="px-side py-24">
     <h2 class="text-2xl font-medium md:text-3xl">꽃 보기</h2>
+
+    <div role="group" aria-label="상품 종류" class="mt-4 mb-10 flex flex-wrap gap-x-6">
+        {
+            filters.map((filter) => (
+                    <button
+                            type="button"
+                            data-filter={filter.value}
+                            aria-pressed={filter.value === 'all' ? 'true' : 'false'}
+                            class="cursor-pointer border-b border-transparent py-2 text-ink-soft hover:text-ink aria-pressed:border-rose-dry aria-pressed:text-rose-dry"
+                    >
+                        {filter.label}
+                    </button>
+            ))
+        }
+    </div>
+
     <ul class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {flowers.map(flower => <FlowerCard flower={flower} />)}
     </ul>
 </section>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const selected = button.dataset.filter;
+
+            // 누른 버튼만 선택된 상태로 표시
+            buttons.forEach((item) => {
+                item.setAttribute('aria-pressed', String(item === button));
+            });
+
+            // 종류가 다른 카드는 숨긴다
+            cards.forEach((card) => {
+                card.hidden = selected !== 'all' && card.dataset.category !== selected;
+            });
+        });
+    });
+</script>
