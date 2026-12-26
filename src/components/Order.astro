@@ -1,0 +1,25 @@
+---
+const steps = [
+    { title: '문의', description: '[전화, 카카오톡 등 문의 방법]'},
+    { title: '상담', description: '[용도, 예산, 날짜 등 알려 줄 내용]'},
+    { title: '수령', description: '[매장 방문, 배송 가능 여부와 지역]'},
+]
+---
+
+<section id="order" class="px-side bg-leaf-dark py-24 text-mist">
+    <h2 class="text-2xl font-medium md:text-3xl">주문 방법</h2>
+    <ol class="mt-8 mb-12">
+        {
+            steps.map((step, index) => (
+                <li class="grid grid-cols-[2.5rem_1fr] gap-y-1 border-t border-mist/25 py-6 md:grid-cols-[2.5rem_12rem_1fr]">
+                    <span class="text-lg" aria-hidden="true">{index + 1}</span>
+                    <h3 class="text-lg font-medium">{step.title}</h3>
+                    <p class="col-start-2 text-mist/80 md:col-start-3">{step.description}</p>
+                </li>
+            ))
+        }
+    </ol>
+    <a href="tel:[전화번호]" class="inline-block bg-mist px-7 py-3 text-leaf-dark hover:bg-white">
+        전화로 문의하기
+    </a>
+</section>

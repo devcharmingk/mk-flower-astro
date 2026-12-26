@@ -1,7 +1,18 @@
 ---
 import Layout from "../layout/Layout.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import Footer from "../components/Footer.astro";
+import Order from "../components/Order.astro";
+import Visit from "../components/Visit.astro";
 ---
 
 <Layout title="MK 꽃집 | 의정부 꽃집">
-    <h1 class="p-8 text-3xl font-medium text-leaf">꽃집 홈페이지</h1>
+    <main id="main">
+        <Hero />
+        <About />
+        <Order />
+        <Visit />
+    </main>
+    <Footer />
 </Layout>
